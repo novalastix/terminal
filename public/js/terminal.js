@@ -1,11 +1,11 @@
 function terminalOutput()
 {
-    const output = $("#terminal").children().toArray();
-    $("#terminal").empty();
+    const output = $("#output").children().toArray();
+    $("#output").empty();
     output.forEach((line, i) => {
         setTimeout(() => {
-            $("#terminal").append(line);
-            $("#terminal").scrollTop($("#terminal").prop("scrollHeight"));
+            $("#output").append(line);
+            $("#output").scrollTop($("#output").prop("scrollHeight"));
         }, (i + 1) * 100);
     });
 }
