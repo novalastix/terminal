@@ -1,16 +1,85 @@
-function terminalOutput()
+//Define constants
+const terminal = $("#output");
+const input = $("#input");
+
+//
+$("#terminal-input").on('submit', function (e) {
+    e.preventDefault();
+    submit();
+});
+
+function boot()
 {
-    const output = $("#output").children().toArray();
-    $("#output").empty();
-    output.forEach((line, i) => {
+    //Startup functions that get called on page load.
+    clear();
+    startup();
+    focusInput();
+
+}
+
+function clear()
+{
+    //Clear the terminal output
+    terminal.empty();
+}
+
+function focusInput()
+{
+    input[0].focus({
+        preventScroll: true
+    });
+}
+
+function print(line)
+{
+    //Print a line to the terminal
+    terminal.append($("<p>",{text:line}));
+    terminal.scrollTop(terminal.prop("scrollHeight"));
+}
+
+function printall(lines)
+{
+    lines.forEach((line, i) => {
         setTimeout(() => {
-            $("#output").append(line);
-            $("#output").scrollTop($("#output").prop("scrollHeight"));
+            print(line)
         }, (i + 1) * 100);
     });
 }
 
-terminalOutput();
+function startup()
+{
+    printall(["Welcome to your administration terminal..."])
+}
+
+function submit()
+{
+    //Get query from text input
+    const query = input.val();
+    input.val("");
+
+    //Send query + prompt to output
+    const prompt = $("#prompt").text();
+    print(prompt+" "+query);
+
+    //Process query to determin output
+
+    //Resume focus to text input
+    focusInput();
+}
+
+// function terminalOutput()
+// {
+//     const output = $("#output").children().toArray();
+//     $("#output").empty();
+//     output.forEach((line, i) => {
+//         setTimeout(() => {
+//             $("#output").append(line);
+//             $("#output").scrollTop($("#output").prop("scrollHeight"));
+//         }, (i + 1) * 100);
+//     });
+// }
+
+// terminalOutput();
 
 /*
 const clientCommands = {
@@ -311,3 +380,5 @@ $(document).on('click', 'a', function(e) {
 // boot();
 
 */
+
+boot();

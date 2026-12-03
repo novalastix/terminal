@@ -58,6 +58,7 @@ header section
 .icon
 {
     display: flex;
+    color: var(--accent);
 }
 .status
 {
