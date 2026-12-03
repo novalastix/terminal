@@ -59,7 +59,7 @@ function submit()
 
     //Send query + prompt to output
     const prompt = $("#prompt").text();
-    print(prompt+" "+query);
+    print(prompt+"> "+query);
 
     //Process query to determin output
 
